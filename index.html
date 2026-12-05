@@ -38,7 +38,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Referans Görseldeki Mimari Grid & Üst Işık Hüzmesi */
     .bg-grid-wrapper {
       position: relative;
       background-image: 
@@ -69,7 +68,6 @@
       z-index: 1;
     }
 
-    /* Ortak Pill Rozet & Başlık Stilleri */
     .pill-badge {
       display: inline-flex;
       align-items: center;
@@ -111,7 +109,6 @@
       line-height: 1.65;
     }
 
-    /* Butonlar */
     .btn-white {
       display: inline-flex;
       align-items: center;
@@ -166,21 +163,23 @@
       border-color: var(--border-strong);
     }
 
-    /* NAVBAR */
+    /* NAVBAR & MOBİL MENÜ */
     header {
-      padding: 20px 0;
+      padding: 18px 0;
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 7, 9, 0.72);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      z-index: 60;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 7, 9, 0.82);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
     .brand-logo {
@@ -210,7 +209,7 @@
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 28px;
       list-style: none;
     }
 
@@ -226,27 +225,81 @@
       color: #ffffff;
     }
 
+    .nav-links a.nav-highlight {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 5px 13px;
+      border-radius: var(--radius-pill);
+    }
+
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 10px;
     }
 
-    .nav-ghost-link {
-      color: var(--text-secondary);
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .mobile-menu-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px 24px 22px;
+      background: rgba(10, 10, 14, 0.98);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .mobile-nav-drawer.open {
+      display: flex;
+      animation: drawerSlide 0.2s ease;
+    }
+
+    @keyframes drawerSlide {
+      from { opacity: 0; transform: translateY(-6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mobile-nav-drawer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: #e4e4e9;
       text-decoration: none;
-      font-size: 13.5px;
+      font-size: 14.5px;
       font-weight: 500;
-      transition: color 0.2s;
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid transparent;
     }
 
-    .nav-ghost-link:hover {
+    .mobile-nav-drawer a:hover,
+    .mobile-nav-drawer a.mobile-featured {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: rgba(255, 255, 255, 0.14);
       color: #ffffff;
     }
 
     /* HERO SECTION */
     .hero {
-      padding: 84px 0 64px;
+      padding: 76px 0 64px;
     }
 
     .hero-grid {
@@ -257,7 +310,7 @@
     }
 
     .hero-title {
-      font-size: clamp(2.6rem, 5.2vw, 4.1rem);
+      font-size: clamp(2.4rem, 5.2vw, 4.1rem);
       font-weight: 700;
       line-height: 1.07;
       letter-spacing: -0.04em;
@@ -282,10 +335,9 @@
       flex-wrap: wrap;
     }
 
-    /* Sağ Taraf: Referans Görseldeki 3D Krom 4-Köşeli Yıldızlar */
     .hero-visual {
       position: relative;
-      height: 360px;
+      height: 340px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -302,7 +354,7 @@
 
     .sparkle-svg {
       width: 100%;
-      max-width: 370px;
+      max-width: 350px;
       height: auto;
       filter: drop-shadow(0 20px 35px rgba(0, 0, 0, 0.8));
       animation: floatSparkle 6s ease-in-out infinite;
@@ -313,7 +365,7 @@
       50% { transform: translateY(-10px); }
     }
 
-    /* KONU / ALAN ŞERİDİ (Logo Bar Uyarlaması) */
+    /* KONU ŞERİDİ */
     .topic-strip {
       padding: 28px 0;
       border-top: 1px solid var(--border-subtle);
@@ -326,8 +378,8 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 24px;
-      opacity: 0.65;
+      gap: 18px 24px;
+      opacity: 0.7;
     }
 
     .topic-item {
@@ -338,11 +390,6 @@
       font-weight: 600;
       color: #d4d4dc;
       letter-spacing: -0.01em;
-      transition: opacity 0.2s;
-    }
-
-    .topic-item:hover {
-      opacity: 1;
     }
 
     .topic-item span {
@@ -351,7 +398,7 @@
       color: var(--text-secondary);
     }
 
-    /* BENTO GRID BÖLÜMÜ (Öne Çıkan Yazılar & İstatistik Kartları) */
+    /* BENTO GRID BÖLÜMÜ */
     .bento-section {
       padding: 96px 0;
     }
@@ -360,7 +407,6 @@
       margin-bottom: 44px;
     }
 
-    /* Kategori Filtre Hapları */
     .filter-bar {
       display: flex;
       align-items: center;
@@ -406,24 +452,20 @@
       padding: 28px;
       position: relative;
       overflow: hidden;
-      transition: border-color 0.25s ease, transform 0.25s ease;
+      transition: border-color 0.25s ease;
     }
 
     .bento-card:hover {
       border-color: var(--border-strong);
     }
 
-    .bento-top-left {
-      grid-column: span 8;
-    }
-
+    .bento-top-left { grid-column: span 8; }
     .bento-top-right {
       grid-column: span 4;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
-
     .bento-bottom-left {
       grid-column: span 5;
       display: flex;
@@ -431,7 +473,6 @@
       justify-content: space-between;
       min-height: 250px;
     }
-
     .bento-bottom-right {
       grid-column: span 7;
       min-height: 250px;
@@ -441,7 +482,6 @@
       gap: 20px;
     }
 
-    /* Üst Sol Kart İçindeki Makale Satırları */
     .post-list-mini {
       display: flex;
       flex-direction: column;
@@ -471,7 +511,8 @@
     .post-row-meta {
       display: flex;
       align-items: center;
-      gap: 10px;
+      flex-wrap: wrap;
+      gap: 8px;
       font-family: 'JetBrains Mono', monospace;
       font-size: 11px;
       color: var(--text-secondary);
@@ -487,15 +528,8 @@
     .post-row-arrow {
       color: var(--text-secondary);
       font-size: 16px;
-      transition: transform 0.2s, color 0.2s;
     }
 
-    .post-row:hover .post-row-arrow {
-      color: #ffffff;
-      transform: translate(2px, -2px);
-    }
-
-    /* Üst Sağ Kart: Grafik ve Okuma İstatistiği */
     .metric-pill {
       display: inline-flex;
       align-items: center;
@@ -513,7 +547,6 @@
       padding-top: 12px;
     }
 
-    /* Alt Sağ Kart: Referans Görseldeki Eğik Beyaz Yüzen Kartlar */
     .tilted-cards-stack {
       display: flex;
       flex-direction: column;
@@ -551,7 +584,7 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* ÇAPRAZ İSTATİSTİK BÖLÜMÜ ("Proven SEO Results" Uyarlaması) */
+    /* ÇAPRAZ İSTATİSTİK BÖLÜMÜ */
     .angled-stats-section {
       padding: 64px 0;
       border-top: 1px solid var(--border-subtle);
@@ -590,15 +623,8 @@
       transform: rotate(-28deg);
     }
 
-    .angled-card.card-1 {
-      top: -10px;
-      right: 45px;
-    }
-
-    .angled-card.card-2 {
-      bottom: -15px;
-      left: 35px;
-    }
+    .angled-card.card-1 { top: -10px; right: 45px; }
+    .angled-card.card-2 { bottom: -15px; left: 35px; }
 
     .angled-card .big-num {
       font-size: 32px;
@@ -614,7 +640,7 @@
       margin-top: 4px;
     }
 
-    /* 3'LÜ YÜKSEK KONTRAST SERİ KARTLARI (Siyah - Beyaz - Siyah Düzeni) */
+    /* 3'LÜ SERİ KARTLARI */
     .series-section {
       padding: 96px 0;
     }
@@ -642,7 +668,6 @@
       transform: translateY(-5px);
     }
 
-    /* Ortadaki Parlak Beyaz Vurgu Kartı (Referanstaki $19 Pro Kartı Stili) */
     .series-card.featured-white {
       background: linear-gradient(180deg, #ffffff 0%, #ededf2 100%);
       color: #070709;
@@ -661,9 +686,7 @@
       gap: 6px;
     }
 
-    .featured-white .series-tag {
-      color: #3f3f46;
-    }
+    .featured-white .series-tag { color: #3f3f46; }
 
     .series-big-title {
       font-size: 28px;
@@ -678,9 +701,7 @@
       margin-bottom: 24px;
     }
 
-    .featured-white .series-sub {
-      color: #52525b;
-    }
+    .featured-white .series-sub { color: #52525b; }
 
     .series-features {
       list-style: none;
@@ -692,9 +713,7 @@
       border-top: 1px solid var(--border-subtle);
     }
 
-    .featured-white .series-features {
-      border-top-color: rgba(0, 0, 0, 0.1);
-    }
+    .featured-white .series-features { border-top-color: rgba(0, 0, 0, 0.1); }
 
     .series-features li {
       font-size: 13.5px;
@@ -704,9 +723,7 @@
       color: #d4d4dc;
     }
 
-    .featured-white .series-features li {
-      color: #18181b;
-    }
+    .featured-white .series-features li { color: #18181b; }
 
     .series-btn-dark {
       width: 100%;
@@ -722,24 +739,9 @@
       transition: background 0.2s;
     }
 
-    .series-btn-dark:hover {
-      background: #27272e;
-    }
+    .series-btn-dark:hover { background: #27272e; }
 
-    .series-btn-light {
-      width: 100%;
-      justify-content: center;
-      background: #ffffff;
-      color: #070709;
-      border: none;
-      padding: 12px;
-      border-radius: var(--radius-pill);
-      font-size: 13.5px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* HAKKIMDA / NOTLAR KARTLARI ("What People Say" Düzeni) */
+    /* KISA NOTLAR */
     .notes-section {
       padding: 40px 0 96px;
     }
@@ -790,7 +792,7 @@
       color: #ffffff;
     }
 
-    /* SSS AKORDEON BÖLÜMÜ ("Your Questions Answered" Düzeni) */
+    /* SSS AKORDEON */
     .faq-section {
       padding: 80px 0 110px;
       border-top: 1px solid var(--border-subtle);
@@ -817,7 +819,6 @@
       transition: all 0.25s ease;
     }
 
-    /* Referans görseldeki gibi açık olan soru beyaz arka plana geçer */
     .faq-item.active {
       background: #ffffff;
       border-color: #ffffff;
@@ -852,11 +853,11 @@
     }
 
     .faq-item.active .faq-answer {
-      max-height: 200px;
+      max-height: 220px;
       padding: 0 22px 18px;
     }
 
-    /* FOOTER & DEVASA TİPOGRAFİ (Referanstaki "SEOtalos" Alt Başlığı) */
+    /* FOOTER */
     footer {
       border-top: 1px solid var(--border-subtle);
       padding-top: 64px;
@@ -893,12 +894,10 @@
       transition: color 0.2s;
     }
 
-    .footer-col a:hover {
-      color: #ffffff;
-    }
+    .footer-col a:hover { color: #ffffff; }
 
     .giant-wordmark {
-      font-size: clamp(4.5rem, 15.5vw, 13.5rem);
+      font-size: clamp(4.2rem, 15.5vw, 13.5rem);
       font-weight: 800;
       letter-spacing: -0.05em;
       line-height: 0.85;
@@ -911,7 +910,7 @@
       margin-top: 12px;
     }
 
-    /* MAKALE OKUMA MODALI */
+    /* MAKALE MODALI */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -924,9 +923,7 @@
       z-index: 100;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       background: #101014;
@@ -936,15 +933,15 @@
       width: 100%;
       max-height: 85vh;
       overflow-y: auto;
-      padding: 36px;
+      padding: 32px 26px;
       position: relative;
       box-shadow: 0 30px 80px rgba(0, 0, 0, 0.9);
     }
 
     .modal-close {
       position: absolute;
-      top: 22px;
-      right: 22px;
+      top: 18px;
+      right: 18px;
       width: 34px;
       height: 34px;
       border-radius: 50%;
@@ -956,26 +953,37 @@
     }
 
     .modal-content h2 {
-      font-size: 26px;
+      font-size: 23px;
       font-weight: 700;
       letter-spacing: -0.03em;
-      margin: 12px 0 18px;
+      margin: 12px 0 16px;
     }
 
     .modal-content p {
       color: #c8c8d0;
-      font-size: 15px;
+      font-size: 14.5px;
       line-height: 1.8;
       margin-bottom: 16px;
     }
 
-    /* RESPONSIVE */
+    /* RESPONSIVE MOBİL VE TABLET KURALLARI */
     @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
+
+      .hero { padding: 48px 0 44px; }
       .hero-grid,
       .angled-wrapper,
       .faq-grid {
         grid-template-columns: 1fr;
       }
+      .hero-visual { height: 240px; }
+      .sparkle-svg { max-width: 240px; }
+
+      .angled-wrapper { padding: 36px 24px; }
+      .angled-cards-area { height: 210px; }
+      .angled-card { width: 165px; padding: 18px; }
+
       .bento-top-left,
       .bento-top-right,
       .bento-bottom-left,
@@ -994,9 +1002,19 @@
       .notes-grid {
         grid-template-columns: 1fr;
       }
-      .nav-links {
-        display: none;
+    }
+
+    @media (max-width: 480px) {
+      .container { padding: 0 16px; }
+      .nav-actions .btn-white {
+        padding: 8px 13px;
+        font-size: 12.5px;
       }
+      .nav-actions .btn-white .icon-circle {
+        width: 17px;
+        height: 17px;
+      }
+      .bento-card { padding: 20px; }
     }
   </style>
 </head>
@@ -1006,27 +1024,46 @@
     <!-- NAVBAR -->
     <header>
       <div class="container nav-inner">
-        <a href="#" class="brand-logo">
+        <a href="index.html" class="brand-logo">
           <div class="brand-mark">H</div>
           <span>HMY</span>
         </a>
 
         <ul class="nav-links">
           <li><a href="#yazilar">Yazılar</a></li>
+          <li><a href="odevler.html" class="nav-highlight">Ödevler ↗</a></li>
           <li><a href="#seriler">Seriler</a></li>
           <li><a href="#hakkimda">Hakkımda</a></li>
-          <li><a href="odevler.html">Ödevler</a></li>
           <li><a href="#sss">SSS</a></li>
         </ul>
 
         <div class="nav-actions">
-          <a href="#hakkimda" class="nav-ghost-link">Notlar</a>
-          <a href="#yazilar" class="btn-white">
-            <span>Okumaya Başla</span>
+          <a href="odevler.html" class="btn-white">
+            <span>Ödevler</span>
             <span class="icon-circle">↗</span>
           </a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü Aç">
+            <svg id="menuIconOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+            <svg id="menuIconClose" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
         </div>
       </div>
+
+      <!-- MOBİL AÇILIR MENÜ -->
+      <nav class="mobile-nav-drawer" id="mobileNavDrawer">
+        <a href="#yazilar" class="mobile-link"><span>Yazılar</span><span>→</span></a>
+        <a href="odevler.html" class="mobile-featured"><span>Ödevler & Dosya Arşivi</span><span>↗</span></a>
+        <a href="#seriler" class="mobile-link"><span>İçerik Serileri</span><span>→</span></a>
+        <a href="#hakkimda" class="mobile-link"><span>Hakkımda</span><span>→</span></a>
+        <a href="#sss" class="mobile-link"><span>Sıkça Sorulanlar</span><span>→</span></a>
+      </nav>
     </header>
 
     <!-- HERO SECTION -->
@@ -1051,13 +1088,12 @@
               <span>Son Yazıları Keşfet</span>
               <span class="icon-circle">→</span>
             </a>
-            <a href="#hakkimda" class="btn-dark">
-              <span>Ben Kimim?</span>
+            <a href="odevler.html" class="btn-dark">
+              <span>Ödev Arşivine Git ↗</span>
             </a>
           </div>
         </div>
 
-        <!-- Sağ Taraf: 3D Metalik 4-Köşeli Yıldızlar -->
         <div class="hero-visual">
           <div class="sparkle-glow"></div>
           <svg class="sparkle-svg" viewBox="0 0 400 360" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -1073,29 +1109,21 @@
               </linearGradient>
             </defs>
 
-            <!-- Büyük Merkez Yıldız (4-Fasetli 3D Efekti) -->
             <g transform="translate(185, 165)">
-              <!-- Sol Üst Faset -->
               <path d="M0 -130 L0 0 L-130 0 Q-35 -35 0 -130 Z" fill="url(#metalLight)"/>
-              <!-- Sağ Üst Faset -->
               <path d="M0 -130 L130 0 L0 0 Q35 -35 0 -130 Z" fill="#D4D4D8" opacity="0.75"/>
-              <!-- Sol Alt Faset -->
               <path d="M-130 0 L0 0 L0 130 Q-35 35 -130 0 Z" fill="#52525B"/>
-              <!-- Sağ Alt Faset -->
               <path d="M0 0 L130 0 L0 130 Q35 35 0 130 Z" fill="url(#metalDark)"/>
             </g>
 
-            <!-- Sol Üst Küçük Yıldız -->
             <g transform="translate(68, 78) scale(0.32)">
               <path d="M0 -130 Q35 -35 130 0 Q35 35 0 130 Q-35 35 -130 0 Q-35 -35 0 -130 Z" fill="url(#metalLight)"/>
             </g>
 
-            <!-- Sağ Alt Orta Yıldız -->
             <g transform="translate(328, 255) scale(0.38)">
               <path d="M0 -130 Q35 -35 130 0 Q35 35 0 130 Q-35 35 -130 0 Q-35 -35 0 -130 Z" fill="url(#metalLight)"/>
             </g>
 
-            <!-- Alt Küçük Parıltı -->
             <g transform="translate(145, 315) scale(0.18)">
               <path d="M0 -130 Q35 -35 130 0 Q35 35 0 130 Q-35 35 -130 0 Q-35 -35 0 -130 Z" fill="#FFFFFF"/>
             </g>
@@ -1105,13 +1133,13 @@
     </section>
   </div>
 
-  <!-- KONU / ALAN ŞERİDİ -->
+  <!-- KONU ŞERİDİ -->
   <div class="topic-strip">
     <div class="container topic-list">
-      <div class="topic-item"><span>01</span> C Programlama</div>
-      <div class="topic-item"><span>02</span> Lineer Cebir</div>
-      <div class="topic-item"><span>03</span> Kalkülüs & Analiz</div>
-      <div class="topic-item"><span>04</span> Ayrık Matematik</div>
+      <div class="topic-item"><span>01</span> Bilgisayarlı Programlama</div>
+      <div class="topic-item"><span>02</span> Lineer Cebir 1</div>
+      <div class="topic-item"><span>03</span> Analiz 1</div>
+      <div class="topic-item"><span>04</span> Soyut Matematik 1</div>
       <div class="topic-item"><span>05</span> Şiir & Estetik</div>
       <div class="topic-item"><span>06</span> Disiplin & Gelişim</div>
     </div>
@@ -1131,7 +1159,6 @@
         </p>
       </div>
 
-      <!-- Kategori Filtre Butonları -->
       <div class="filter-bar">
         <button class="filter-btn active" data-filter="all">Tümü</button>
         <button class="filter-btn" data-filter="yazilim">Yazılım & C</button>
@@ -1139,21 +1166,16 @@
         <button class="filter-btn" data-filter="edebiyat">Şiir & Deneme</button>
       </div>
 
-      <!-- Bento Grid -->
       <div class="bento-grid">
-        <!-- Üst Sol Büyük Kart: Makale Listesi -->
         <div class="bento-card bento-top-left">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
             <span style="font-size:13px; color:var(--text-secondary); font-family:'JetBrains Mono', monospace;">// SON YAYINLANANLAR</span>
             <span style="font-size:12px; color:var(--text-muted);">Okumak için yazıya tıkla</span>
           </div>
 
-          <div class="post-list-mini" id="postsContainer">
-            <!-- JS ile dinamik dolacak -->
-          </div>
+          <div class="post-list-mini" id="postsContainer"></div>
         </div>
 
-        <!-- Üst Sağ Kart: İstatistik & Çizgi Grafiği -->
         <div class="bento-card bento-top-right">
           <div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
@@ -1180,7 +1202,6 @@
           </div>
         </div>
 
-        <!-- Alt Sol Kart: Manifesto -->
         <div class="bento-card bento-bottom-left">
           <div>
             <div class="pill-badge" style="margin-bottom:14px;">
@@ -1198,9 +1219,8 @@
           </div>
         </div>
 
-        <!-- Alt Sağ Kart: Eğik Beyaz Yüzen Kartlar -->
         <div class="bento-card bento-bottom-right">
-          <div style="max-width: 42%;">
+          <div>
             <h3 style="font-size:20px; font-weight:700; letter-spacing:-0.02em; margin-bottom:8px;">
               Hızlı Erişim Kartları
             </h3>
@@ -1237,7 +1257,7 @@
     </div>
   </section>
 
-  <!-- ÇAPRAZ İSTATİSTİK BÖLÜMÜ (Hakkımda Özeti) -->
+  <!-- HAKKIMDA ÖZETİ -->
   <section id="hakkimda" class="angled-stats-section">
     <div class="container">
       <div class="angled-wrapper">
@@ -1248,11 +1268,11 @@
           </div>
           <h2 class="section-title">Disiplin, Analiz ve<br>Estetik Bir Arada</h2>
           <p class="section-desc" style="margin-bottom: 24px;">
-            Ben Mahmut Yıldırım. Matematik ve Bilgisayar Bilimleri 1. sınıf öğrencisiyim. Gün içinde teoremler ve C kodları arasında mekik dokurken, kalan zamanımda antrenman disiplini ve edebiyatla zihnimi dengeliyorum.
+            Ben Mahmut Yıldırım. Necmettin Erbakan Üniversitesi Matematik ve Bilgisayar Bilimleri 1. sınıf öğrencisiyim. Gün içinde teoremler ve C kodları arasında mekik dokurken, kalan zamanımda antrenman disiplini ve edebiyatla zihnimi dengeliyorum.
           </p>
-          <a href="#seriler" class="btn-white">
-            <span>Çalışma Alanlarım</span>
-            <span class="icon-circle">→</span>
+          <a href="odevler.html" class="btn-white">
+            <span>Dönem Ödevlerimi Gör</span>
+            <span class="icon-circle">↗</span>
           </a>
         </div>
 
@@ -1262,15 +1282,15 @@
             <div class="sub-label">Analitik & Özgün İçerik</div>
           </div>
           <div class="angled-card card-2">
-            <div class="big-num">4+</div>
-            <div class="sub-label">Temel Disiplin Alanı</div>
+            <div class="big-num">8+</div>
+            <div class="sub-label">Aktif Ders & Disiplin</div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3'LÜ SERİ KARTLARI (Siyah - Beyaz - Siyah Kontrastı) -->
+  <!-- 3'LÜ SERİ KARTLARI -->
   <section id="seriler" class="series-section">
     <div class="container">
       <div class="pill-badge">
@@ -1283,7 +1303,6 @@
       </p>
 
       <div class="series-grid">
-        <!-- Sol Kart: Koyu -->
         <div class="series-card">
           <div>
             <div class="series-tag">● SERİ 01</div>
@@ -1299,23 +1318,21 @@
           <button class="series-btn-dark" onclick="filterAndScroll('yazilim')">Yazılım Yazılarını Gör</button>
         </div>
 
-        <!-- Orta Kart: Parlak Beyaz (Referans Görseldeki Vurgu Kartı) -->
         <div class="series-card featured-white">
           <div>
             <div class="series-tag">◆ ÖNE ÇIKAN SERİ</div>
             <div class="series-big-title">Matematik & Mantık</div>
             <div class="series-sub">Ezberden uzak, ispat ve sezgi odaklı soyut matematik notları.</div>
             <ul class="series-features">
-              <li>✓ Lineer Cebir ve vektör uzayları</li>
-              <li>✓ Kalkülüs & türev geometrisi</li>
-              <li>✓ Ayrık matematik ve sembolik mantık</li>
+              <li>✓ Lineer Cebir 1 ve vektör uzayları</li>
+              <li>✓ Analiz 1 & türev geometrisi</li>
+              <li>✓ Soyut Matematik 1 ve sembolik mantık</li>
               <li>✓ Görselleştirilmiş teorem özetleri</li>
             </ul>
           </div>
           <button class="series-btn-dark" onclick="filterAndScroll('matematik')">Matematik Arşivine Git</button>
         </div>
 
-        <!-- Sağ Kart: Koyu -->
         <div class="series-card">
           <div>
             <div class="series-tag">● SERİ 03</div>
@@ -1334,7 +1351,7 @@
     </div>
   </section>
 
-  <!-- KISA NOTLAR / ALINTILAR -->
+  <!-- KISA NOTLAR -->
   <section class="notes-section">
     <div class="container">
       <div class="pill-badge">
@@ -1407,11 +1424,11 @@
 
         <div class="faq-item">
           <button class="faq-question">
-            <span>Yazılardaki kod örneklerine nereden ulaşabilirim?</span>
+            <span>Dönem ödevlerine ve PDF raporlarına nasıl ulaşabilirim?</span>
             <span>+</span>
           </button>
           <div class="faq-answer">
-            Her teknik makalenin içinde doğrudan kopyalanabilir temiz kod blokları yer alıyor. İlerleyen süreçte GitHub repo bağlantılarını da her yazının altına entegre edeceğim.
+            Üst menüdeki <strong>Ödevler</strong> sekmesinden tüm derslere ait kod dosyalarını ve PDF raporlarını inceleyip indirebilirsin.
           </div>
         </div>
 
@@ -1421,38 +1438,28 @@
             <span>+</span>
           </button>
           <div class="faq-answer">
-            Evet, hiçbir ağır framework kullanmadan saf HTML5, modern CSS Grid/Flexbox ve Vanilla JavaScript ile yüksek performanslı ve sıfır bağımlılıklı olarak kodlandı.
-          </div>
-        </div>
-
-        <div class="faq-item">
-          <button class="faq-question">
-            <span>İletişime geçmek veya fikir paylaşmak için ne yapabilirim?</span>
-            <span>+</span>
-          </button>
-          <div class="faq-answer">
-            Alt kısımdaki sosyal bağlantılar üzerinden veya doğrudan e-posta adresim aracılığıyla projeler, matematik soruları ya da yazılar üzerine her zaman mesaj atabilirsin.
+            Evet, hiçbir ağır framework kullanmadan saf HTML5, modern CSS Grid/Flexbox ve Vanilla JavaScript ile yüksek performanslı olarak kodlandı.
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER & DEVASA TİPOGRAFİ -->
+  <!-- FOOTER -->
   <footer>
     <div class="container">
       <div class="footer-top">
         <div style="max-width: 300px;">
-          <a href="#" class="brand-logo" style="margin-bottom:14px;">
+          <a href="index.html" class="brand-logo" style="margin-bottom:14px;">
             <div class="brand-mark">H</div>
             <span>HMY.blog</span>
           </a>
           <p style="font-size:13px; color:var(--text-secondary); margin-bottom:20px;">
             Matematik, yazılım ve estetik üzerine kişisel dijital arşiv.
           </p>
-          <a href="#yazilar" class="btn-white">
-            <span>Arşive Dön</span>
-            <span class="icon-circle">↑</span>
+          <a href="odevler.html" class="btn-white">
+            <span>Ödevler Sayfası</span>
+            <span class="icon-circle">↗</span>
           </a>
         </div>
 
@@ -1460,9 +1467,9 @@
           <h4>Bölümler</h4>
           <ul>
             <li><a href="#yazilar">Son Yazılar</a></li>
+            <li><a href="odevler.html">Ödevler Arşivi</a></li>
             <li><a href="#seriler">İçerik Serileri</a></li>
             <li><a href="#hakkimda">Hakkımda</a></li>
-            <li><a href="#sss">SSS</a></li>
           </ul>
         </div>
 
@@ -1478,20 +1485,18 @@
         <div class="footer-col">
           <h4>Bağlantılar</h4>
           <ul>
-            <li><a href="#">GitHub</a></li>
-            <li><a href="#">Instagram</a></li>
-            <li><a href="#">TikTok</a></li>
-            <li><a href="mailto:iletisim@hmyblog.com">E-Posta</a></li>
+            <li><a href="https://github.com/Haci-Mahmut-Yildirim" target="_blank">GitHub</a></li>
+            <li><a href="odevler.html">Akademik Dosyalar</a></li>
+            <li><a href="mailto:hacimahmutyildirim44@gmail.com">E-Posta</a></li>
           </ul>
         </div>
       </div>
     </div>
 
-    <!-- Referans Görseldeki "SEOtalos" Devasa Alt Yazı -->
     <div class="giant-wordmark">HMY BLOG</div>
   </footer>
 
-  <!-- MAKALE OKUMA MODALI -->
+  <!-- MAKALE MODALI -->
   <div class="modal-backdrop" id="postModal">
     <div class="modal-box">
       <button class="modal-close" id="closeModal">×</button>
@@ -1500,7 +1505,25 @@
   </div>
 
   <script>
-    // Örnek Blog Yazıları Veritabanı (Buraya kendi yazılarını kolayca ekleyebilirsin)
+    // MOBİL HAMBURGER MENÜ KONTROLÜ
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+    const menuIconOpen = document.getElementById("menuIconOpen");
+    const menuIconClose = document.getElementById("menuIconClose");
+
+    function toggleMobileMenu(forceClose = false) {
+      const isOpen = forceClose ? false : !mobileNavDrawer.classList.contains("open");
+      mobileNavDrawer.classList.toggle("open", isOpen);
+      menuIconOpen.style.display = isOpen ? "none" : "block";
+      menuIconClose.style.display = isOpen ? "block" : "none";
+    }
+
+    mobileMenuBtn.addEventListener("click", () => toggleMobileMenu());
+    document.querySelectorAll(".mobile-link").forEach(link => {
+      link.addEventListener("click", () => toggleMobileMenu(true));
+    });
+
+    // BLOG YAZILARI VERİTABANI
     const blogPosts = [
       {
         id: 0,
@@ -1512,7 +1535,6 @@
         content: `
           <p>C programlama dilini diğer yüksek seviyeli dillerden ayıran en keskin çizgi, belleğe doğrudan dokunabilme özgürlüğüdür. Bir değişken tanımladığımızda aslında RAM üzerinde belirli bir bayt bloğunu rezerve ederiz.</p>
           <p>Pointer (işaretçi) kavramı çoğu zaman başlangıçta karmaşık görünse de temel mantığı basittir: Bir değerin kendisini değil, o değerin ikamet ettiği evin adresini tutar. Büyük veri yapılarını fonksiyonlara kopyalamak yerine adreslerini göndermek, hem hız hem de bellek verimliliği açısından devasa fark yaratır.</p>
-          <p>Kısacası; belleği yönetmeyi öğrenen bir geliştirici, yazdığı kodun makine seviyesinde nasıl nefes aldığını da görmeye başlar.</p>
         `
       },
       {
@@ -1525,7 +1547,6 @@
         content: `
           <p>Üniversitede Lineer Cebir ile ilk karşılaşıldığında matrisler genellikle satır ve sütunlardan oluşan mekanik işlem tabloları gibi algılanır. Oysa her matris, uzayda gerçekleşen geometrik bir dönüşümün şifresidir.</p>
           <p>Bir vektörü bir matrisle çarptığımızda aslında o vektörü döndürüyor, ölçekliyor veya farklı bir eksene izdüşümünü alıyoruz. Özdeğerler (eigenvalues) ve özvektörler ise bu dönüşüm fırtınası içinde yönünü kaybetmeyen sabit eksenleri temsil eder.</p>
-          <p>Bilgisayar grafiklerinden yapay zeka modellerine kadar modern teknolojinin kalbi tam olarak bu lineer dönüşümlerin üzerinde atar.</p>
         `
       },
       {
@@ -1538,7 +1559,6 @@
         content: `
           <p>Gündüzün gürültüsü çekildiğinde geriye yalnızca zihnin kendi yankısı kalır. İnsan en dürüst cümlelerini kalabalıkların içinde değil, kendi sessizliğiyle baş başa kaldığı o dar vakitlerde kurar.</p>
           <p>"Bir satır eksik kalır hep tamamlanan her hesapta / Sayılar susar, gölge uzar, anlam saklanır satır arasında."</p>
-          <p>Analitik düşünce bize dünyayı nasıl çözeceğimizi öğretir; şiir ise o dünyayı neden hissetmemiz gerektiğini hatırlatır.</p>
         `
       },
       {
@@ -1550,7 +1570,6 @@
         title: "Parametrik Eğriler ve Değişimin Anlık Hızı",
         content: `
           <p>Doğadaki hiçbir hareket tek bir eksene hapsolmuş değildir. Bir parçacığın zamanla değişen konumunu incelerken x ve y koordinatlarını ayrı ayrı t parametresine bağlamak bize hareketin gerçek doğasını verir.</p>
-          <p>Zincir kuralı yardımıyla dy/dx oranını bulduğumuzda, eğrinin herhangi bir t anındaki teğet eğimini, yani değişimin o salisedeki yönünü yakalamış oluruz.</p>
         `
       }
     ];
@@ -1561,7 +1580,6 @@
     const modalBody = document.getElementById("modalBody");
     const closeModalBtn = document.getElementById("closeModal");
 
-    // Yazıları Ekrana Basma Fonksiyonu
     function renderPosts(filter = "all") {
       postsContainer.innerHTML = "";
       const filtered = filter === "all" 
@@ -1589,7 +1607,6 @@
       });
     }
 
-    // Kategori Filtre Butonları
     filterButtons.forEach(btn => {
       btn.addEventListener("click", () => {
         filterButtons.forEach(b => b.classList.remove("active"));
@@ -1598,7 +1615,6 @@
       });
     });
 
-    // Dışarıdan Kategori Seçip Kaydırma
     function filterAndScroll(cat) {
       filterButtons.forEach(b => {
         b.classList.toggle("active", b.dataset.filter === cat);
@@ -1607,7 +1623,6 @@
       document.getElementById("yazilar").scrollIntoView({ behavior: "smooth" });
     }
 
-    // Makale Modalını Açma
     function openPostById(id) {
       const post = blogPosts.find(p => p.id === id);
       if (!post) return;
@@ -1628,7 +1643,6 @@
       if (e.target === modal) modal.classList.remove("open");
     });
 
-    // SSS Akordeon Mantığı
     const faqItems = document.querySelectorAll(".faq-item");
     faqItems.forEach(item => {
       const btn = item.querySelector(".faq-question");
@@ -1645,7 +1659,6 @@
       });
     });
 
-    // Sayfa ilk yüklendiğinde yazıları göster
     renderPosts();
   </script>
 </body>

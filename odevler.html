@@ -86,7 +86,7 @@
     }
 
     .page-title {
-      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-size: clamp(2rem, 4.5vw, 3.4rem);
       font-weight: 700;
       line-height: 1.08;
       letter-spacing: -0.035em;
@@ -98,7 +98,7 @@
 
     .page-subtitle {
       color: var(--text-secondary);
-      font-size: 15.5px;
+      font-size: 15px;
       max-width: 520px;
       line-height: 1.65;
     }
@@ -137,37 +137,34 @@
       font-size: 11px;
     }
 
-    /* NAVBAR */
+    /* NAVBAR & MOBİL MENÜ */
     header {
-      padding: 20px 0;
+      padding: 18px 0;
       position: sticky;
       top: 0;
-      z-index: 50;
-      backdrop-filter: blur(14px);
-      background: rgba(7, 7, 9, 0.75);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      z-index: 60;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(7, 7, 9, 0.82);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .nav-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
 
-    .brand-logo {
+    .brand-group {
       display: flex;
       align-items: center;
       gap: 10px;
-      text-decoration: none;
-      color: #ffffff;
-      font-weight: 700;
-      font-size: 17px;
-      letter-spacing: -0.02em;
     }
 
     .brand-mark {
-      width: 26px;
-      height: 26px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: radial-gradient(circle at 30% 30%, #ffffff, #52525b);
       display: flex;
@@ -176,12 +173,23 @@
       color: #070709;
       font-size: 12px;
       font-weight: 800;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .brand-text {
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 32px;
+      gap: 28px;
       list-style: none;
     }
 
@@ -198,9 +206,60 @@
       color: #ffffff;
     }
 
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .mobile-nav-drawer {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      padding: 16px 24px 22px;
+      background: rgba(10, 10, 14, 0.98);
+      border-bottom: 1px solid var(--border-strong);
+    }
+
+    .mobile-nav-drawer.open {
+      display: flex;
+    }
+
+    .mobile-nav-drawer a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 12px;
+      color: #e4e4e9;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 500;
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    .mobile-nav-drawer a.active {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+    }
+
     /* HERO */
     .hero-section {
-      padding: 64px 0 48px;
+      padding: 56px 0 44px;
       border-bottom: 1px solid var(--border-subtle);
     }
 
@@ -241,7 +300,7 @@
 
     /* ARŞİV & FİLTRELER */
     .archive-section {
-      padding: 56px 0 110px;
+      padding: 48px 0 110px;
     }
 
     .controls-bar {
@@ -265,7 +324,7 @@
       background: var(--bg-card);
       color: var(--text-secondary);
       border: 1px solid var(--border-subtle);
-      padding: 7px 15px;
+      padding: 7px 14px;
       border-radius: var(--radius-pill);
       font-size: 12.5px;
       font-weight: 500;
@@ -317,7 +376,7 @@
       background: linear-gradient(180deg, rgba(255,255,255,0.042) 0%, rgba(15,15,18,0.98) 100%);
       border: 1px solid var(--border-subtle);
       border-radius: var(--radius-lg);
-      padding: 26px;
+      padding: 24px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -399,15 +458,7 @@
       z-index: 100;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-      animation: modalFade 0.2s ease;
-    }
-
-    @keyframes modalFade {
-      from { opacity: 0; transform: scale(0.97); }
-      to { opacity: 1; transform: scale(1); }
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       background: #101014;
@@ -415,7 +466,7 @@
       border-radius: 22px;
       max-width: 410px;
       width: 100%;
-      padding: 32px;
+      padding: 32px 26px;
       position: relative;
       box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95);
     }
@@ -456,12 +507,9 @@
       font-family: 'Inter', sans-serif;
       font-size: 13.5px;
       outline: none;
-      transition: border-color 0.2s;
     }
 
-    .input-dark:focus {
-      border-color: #ffffff;
-    }
+    .input-dark:focus { border-color: #ffffff; }
 
     footer {
       border-top: 1px solid var(--border-subtle);
@@ -479,15 +527,21 @@
       color: var(--text-secondary);
     }
 
-    @media (max-width: 960px) {
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .mobile-menu-btn { display: inline-flex; }
       .hero-top-grid { grid-template-columns: 1fr; }
       .assignments-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
     @media (max-width: 640px) {
+      .container { padding: 0 16px; }
       .assignments-grid { grid-template-columns: 1fr; }
       .search-box { width: 100%; }
-      .nav-links { display: none; }
+      .nav-actions .btn-white {
+        padding: 8px 13px;
+        font-size: 12.5px;
+      }
     }
   </style>
 </head>
@@ -497,10 +551,10 @@
     <!-- NAVBAR -->
     <header>
       <div class="container nav-inner">
-        <a href="index.html" class="brand-logo">
-          <div class="brand-mark">H</div>
-          <span>HMY</span>
-        </a>
+        <div class="brand-group">
+          <div class="brand-mark" id="secretLogoTap" title="HMY">H</div>
+          <a href="index.html" class="brand-text">HMY</a>
+        </div>
 
         <ul class="nav-links">
           <li><a href="index.html">Ana Sayfa</a></li>
@@ -509,11 +563,32 @@
           <li><a href="index.html#hakkimda">Hakkımda</a></li>
         </ul>
 
-        <a href="index.html" class="btn-white">
-          <span>Bloga Dön</span>
-          <span class="icon-circle">←</span>
-        </a>
+        <div class="nav-actions">
+          <a href="index.html" class="btn-white">
+            <span>Bloga Dön</span>
+            <span class="icon-circle">←</span>
+          </a>
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Menüyü Aç">
+            <svg id="menuIconOpen" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="3" y1="7" x2="21" y2="7"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="17" x2="21" y2="17"></line>
+            </svg>
+            <svg id="menuIconClose" style="display:none;" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
       </div>
+
+      <!-- MOBİL AÇILIR MENÜ -->
+      <nav class="mobile-nav-drawer" id="mobileNavDrawer">
+        <a href="index.html"><span>Ana Sayfa</span><span>←</span></a>
+        <a href="index.html#yazilar"><span>Yazılar</span><span>→</span></a>
+        <a href="odevler.html" class="active"><span>Ödevler & Dosya Arşivi</span><span>●</span></a>
+        <a href="index.html#hakkimda"><span>Hakkımda</span><span>→</span></a>
+      </nav>
     </header>
 
     <!-- HERO SECTION -->
@@ -567,9 +642,7 @@
         </div>
       </div>
 
-      <div class="assignments-grid" id="assignmentsGrid">
-        <!-- Veriler Supabase'den otomatik gelecek -->
-      </div>
+      <div class="assignments-grid" id="assignmentsGrid"></div>
     </div>
   </section>
 
@@ -583,7 +656,7 @@
     </div>
   </footer>
 
-  <!-- GİZLİ YÖNETİCİ GİRİŞ MODALI (Alt + Shift + H ile açılır) -->
+  <!-- GİZLİ YÖNETİCİ GİRİŞ MODALI -->
   <div class="modal-backdrop" id="authModal">
     <div class="modal-box">
       <button class="modal-close" id="closeAuthModal">×</button>
@@ -615,15 +688,25 @@
   </div>
 
   <script>
-    // =========================================================================
+    // MOBİL HAMBURGER MENÜ
+    const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+    const mobileNavDrawer = document.getElementById("mobileNavDrawer");
+    const menuIconOpen = document.getElementById("menuIconOpen");
+    const menuIconClose = document.getElementById("menuIconClose");
+
+    mobileMenuBtn.addEventListener("click", () => {
+      const isOpen = !mobileNavDrawer.classList.contains("open");
+      mobileNavDrawer.classList.toggle("open", isOpen);
+      menuIconOpen.style.display = isOpen ? "none" : "block";
+      menuIconClose.style.display = isOpen ? "block" : "none";
+    });
+
     // SUPABASE BAĞLANTI BİLGİLERİ
-    // =========================================================================
     const SUPABASE_URL = "https://hqzuedbtyklrheyktoli.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable_2LirWjuJd-IMWVNWZiZd4w_93aBz4y1";
     const TABLE_NAME = "odevler";
 
-    const isConfigured = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20;
-    const sb = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     let allAssignments = [];
     let currentCourse = "all";
@@ -648,15 +731,6 @@
     }
 
     async function fetchAssignments() {
-      if (!isConfigured) {
-        assignmentsGrid.innerHTML = `
-          <div style="grid-column: 1 / -1; text-align:center; padding:48px; border:1px dashed var(--border-subtle); border-radius:20px; color:var(--text-secondary);">
-            Supabase bağlantı anahtarları henüz girilmedi.
-          </div>
-        `;
-        return;
-      }
-
       const { data, error } = await sb
         .from(TABLE_NAME)
         .select("*")
@@ -723,7 +797,6 @@
       });
     }
 
-    // Kategori Filtreleme & Arama
     document.querySelectorAll("#courseFilters .filter-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll("#courseFilters .filter-btn").forEach(b => b.classList.remove("active"));
@@ -735,25 +808,40 @@
 
     searchInput.addEventListener("input", renderAssignments);
 
-    // GİZLİ KLAVYE KOMBİNASYONU: Alt + Shift + H
-    document.addEventListener("keydown", async (e) => {
+    // GİZLİ ADMİN ERİŞİM FONKSİYONU (Masaüstü: Alt+Shift+H | Mobil: H logosuna 5 dokunuş)
+    async function triggerSecretAdmin() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        window.location.href = "admin.html";
+        return;
+      }
+      authErrorMsg.style.display = "none";
+      authModal.classList.add("open");
+      setTimeout(() => document.getElementById("adminEmail").focus(), 80);
+    }
+
+    document.addEventListener("keydown", (e) => {
       if (e.altKey && e.shiftKey && (e.key === "H" || e.key === "h")) {
         e.preventDefault();
-
-        const { data: { session } } = await sb.auth.getSession();
-        if (session) {
-          window.location.href = "admin.html";
-          return;
-        }
-
-        authErrorMsg.style.display = "none";
-        authModal.classList.add("open");
-        setTimeout(() => document.getElementById("adminEmail").focus(), 80);
+        triggerSecretAdmin();
       }
-
       if (e.key === "Escape" && authModal.classList.contains("open")) {
         authModal.classList.remove("open");
       }
+    });
+
+    // Mobilde sol üstteki yuvarlak "H" logosuna 2 saniye içinde 5 kez dokununca açılır
+    let tapCount = 0;
+    let tapTimer = null;
+    document.getElementById("secretLogoTap").addEventListener("click", () => {
+      tapCount++;
+      clearTimeout(tapTimer);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        triggerSecretAdmin();
+        return;
+      }
+      tapTimer = setTimeout(() => { tapCount = 0; }, 2000);
     });
 
     closeAuthModal.addEventListener("click", () => authModal.classList.remove("open"));
