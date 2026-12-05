@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HMY — Admin Kontrol Merkezi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-main: #070709;
+      --bg-card: #0f0f12;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text-primary: #f5f5f7;
+      --text-secondary: #8a8a93;
+      --text-muted: #585860;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.024) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.024) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    body.authorized {
+      opacity: 1;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    header {
+      padding: 18px 0;
+      background: rgba(7, 7, 9, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #52525b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #070709;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      color: #d4d4dc;
+    }
+
+    .pill-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: #ffffff;
+      color: #070709;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-white:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #e4e4e9;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 9px 16px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .btn-dark:hover {
+      background: rgba(255, 255, 255, 0.1);
+      border-color: var(--border-strong);
+    }
+
+    .admin-workspace {
+      padding: 44px 0 90px;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .bento-panel {
+      background: linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(15,15,18,0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+
+    .panel-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .panel-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+    }
+
+    .form-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #d4d4dc;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .input-dark,
+    .select-dark,
+    .textarea-dark {
+      background: #08080a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-dark:focus,
+    .select-dark:focus,
+    .textarea-dark:focus {
+      border-color: #ffffff;
+    }
+
+    .file-drop-zone {
+      border: 1.5px dashed rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 26px 18px;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.02);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .file-drop-zone:hover,
+    .file-drop-zone.dragover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .file-drop-zone p {
+      font-size: 13.5px;
+      color: #f4f4f6;
+      font-weight: 500;
+      margin-bottom: 4px;
+    }
+
+    .file-drop-zone span {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .managed-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 620px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .managed-item {
+      background: rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .managed-item:hover {
+      border-color: rgba(255, 255, 255, 0.18);
+    }
+
+    .item-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .item-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .item-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn-delete {
+      background: rgba(239, 68, 68, 0.12);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.25);
+      padding: 7px 12px;
+      border-radius: var(--radius-pill);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-delete:hover {
+      background: rgba(239, 68, 68, 0.28);
+      color: #ffffff;
+    }
+
+    @media (max-width: 920px) {
+      .admin-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container nav-inner">
+      <div style="display:flex; align-items:center; gap:14px;">
+        <a href="odevler.html" class="brand-logo">
+          <div class="brand-mark">H</div>
+          <span>HMY // ADMIN</span>
+        </a>
+        <span class="pill-badge" id="adminUserBadge">
+          <span class="dot"></span>
+          <span>Doğrulanıyor...</span>
+        </span>
+      </div>
+
+      <div style="display:flex; align-items:center; gap:10px;">
+        <a href="odevler.html" class="btn-dark">Ödevler Sayfasını Gör ↗</a>
+        <button class="btn-white" id="logoutBtn">Çıkış Yap</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-workspace">
+    <!-- SOL BENTO: YENİ ÖDEV YÜKLE -->
+    <section class="bento-panel">
+      <div class="pill-badge" style="margin-bottom:12px;">// YENİ İÇERİK EKLE</div>
+      <h1 class="panel-title">Ödev & Dosya Yükle</h1>
+      <p class="panel-sub">Yüklediğin dosya Supabase Storage'a aktarılır ve anında ödevler sayfasında yayınlanır.</p>
+
+      <form id="uploadForm" class="form-stack">
+        <div class="form-group">
+          <label for="hwTitle">Ödev / Proje Başlığı *</label>
+          <input type="text" id="hwTitle" class="input-dark" placeholder="Örn: Matris Determinant Hesaplama Algoritması" required />
+        </div>
+
+        <div class="form-group">
+          <label for="hwCourse">Ders Kategorisi *</label>
+          <select id="hwCourse" class="select-dark" required>
+            <option value="Analiz 1">Analiz 1</option>
+            <option value="Lineer Cebir 1">Lineer Cebir 1</option>
+            <option value="Soyut Matematik 1">Soyut Matematik 1</option>
+            <option value="Geometri 1">Geometri 1</option>
+            <option value="Bilgisayarlı Programlama">Bilgisayarlı Programlama</option>
+            <option value="Temel Bilgisayar Teknolojileri">Temel Bilgisayar Teknolojileri</option>
+            <option value="Üniversite Hayatına Giriş">Üniversite Hayatına Giriş</option>
+            <option value="Akademik Yazım">Akademik Yazım</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="hwDesc">Açıklama / Teslim Notu</label>
+          <textarea id="hwDesc" rows="3" class="textarea-dark" placeholder="Ödevin içeriği, kullanılan veri yapıları veya kısa özet..."></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Dosya Seç (PDF, C, CPP, ZIP, DOCX, PNG) *</label>
+          <div class="file-drop-zone" id="dropZone">
+            <p id="selectedFileName">Dosyayı buraya sürükle veya seçmek için tıkla</p>
+            <span id="selectedFileSize">Maksimum 50 MB</span>
+            <input type="file" id="hwFile" style="display:none;" required />
+          </div>
+        </div>
+
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:4px;">
+          <button type="submit" class="btn-white" id="submitUploadBtn" style="width:100%; padding:13px;">
+            <span>Buluta Yükle ve Yayınla ↑</span>
+          </button>
+          <span id="uploadStatusText" style="font-size:12.5px; color:var(--text-secondary); font-family:'JetBrains Mono', monospace; text-align:center;"></span>
+        </div>
+      </form>
+    </section>
+
+    <!-- SAĞ BENTO: YAYINDAKİ ÖDEVLERİ YÖNET -->
+    <section class="bento-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span class="pill-badge" style="margin:0;">// VERİTABANI ARŞİVİ</span>
+        <span style="font-family:'JetBrains Mono', monospace; font-size:12px; color:var(--text-secondary);" id="adminTotalCount">0 kayıt</span>
+      </div>
+      <h2 class="panel-title" style="margin-top:12px;">Yayındaki Ödevler</h2>
+      <p class="panel-sub">Hatalı yüklediğin veya kaldırmak istediğin ödevleri tek tıkla silebilirsin.</p>
+
+      <div class="managed-list" id="managedList">
+        <!-- JS ile dinamik dolacak -->
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // =========================================================================
+    // SUPABASE BAĞLANTI BİLGİLERİ
+    // =========================================================================
+    const SUPABASE_URL = "https://hqzuedbtyklrheyktoli.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_2LirWjuJd-IMWVNWZiZd4w_93aBz4y1";
+    const BUCKET_NAME = "odev-dosyalari";
+    const TABLE_NAME = "odevler";
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const dropZone = document.getElementById("dropZone");
+    const hwFileInput = document.getElementById("hwFile");
+    const selectedFileName = document.getElementById("selectedFileName");
+    const selectedFileSize = document.getElementById("selectedFileSize");
+    const uploadForm = document.getElementById("uploadForm");
+    const uploadStatusText = document.getElementById("uploadStatusText");
+    const submitUploadBtn = document.getElementById("submitUploadBtn");
+    const managedList = document.getElementById("managedList");
+    const adminTotalCount = document.getElementById("adminTotalCount");
+
+    function formatBytes(bytes) {
+      if (!bytes || isNaN(bytes)) return "";
+      const sizes = ["Bytes", "KB", "MB", "GB"];
+      const i = Math.floor(Math.log(bytes) / Math.log(1024));
+      return (bytes / Math.pow(1024, i)).toFixed(1) + " " + sizes[i];
+    }
+
+    function sanitizeFileName(name) {
+      const map = { 'ç':'c','ğ':'g','ı':'i','İ':'I','ö':'o','ş':'s','ü':'u','Ç':'C','Ğ':'G','Ö':'O','Ş':'S','Ü':'U' };
+      return name
+        .replace(/[çğıİöşüÇĞÖŞÜ]/g, m => map[m])
+        .replace(/[^a-zA-Z0-9._-]/g, "_")
+        .replace(/_+/g, "_");
+    }
+
+    // OTURUM KONTROLÜ
+    (async function guardSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (!session) {
+        window.location.replace("odevler.html");
+        return;
+      }
+
+      document.getElementById("adminUserBadge").innerHTML = `
+        <span class="dot"></span>
+        <span>${session.user.email}</span>
+      `;
+      document.body.classList.add("authorized");
+      loadManagedAssignments();
+    })();
+
+    // Çıkış Yap
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await sb.auth.signOut();
+      window.location.replace("odevler.html");
+    });
+
+    // Mevcut Ödevleri Listele
+    async function loadManagedAssignments() {
+      const { data, error } = await sb
+        .from(TABLE_NAME)
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        managedList.innerHTML = `<p style="color:#fca5a5;">Hata: ${error.message}</p>`;
+        return;
+      }
+
+      const items = data || [];
+      adminTotalCount.textContent = `${items.length} kayıt`;
+      managedList.innerHTML = "";
+
+      if (items.length === 0) {
+        managedList.innerHTML = `<p style="color:var(--text-secondary); font-size:13px;">Henüz yüklenmiş bir ödev yok.</p>`;
+        return;
+      }
+
+      items.forEach(item => {
+        const div = document.createElement("div");
+        div.className = "managed-item";
+        div.innerHTML = `
+          <div>
+            <div class="item-meta">${item.course} • ${item.file_name} (${item.file_size || ""})</div>
+            <div class="item-title">${item.title}</div>
+          </div>
+          <div class="item-actions">
+            <a href="${item.file_url}" target="_blank" class="btn-dark" style="padding:7px 12px; font-size:12px;">Aç ↗</a>
+            <button class="btn-delete" onclick="deleteItem('${item.id}', '${item.storage_path || ""}')">Sil</button>
+          </div>
+        `;
+        managedList.appendChild(div);
+      });
+    }
+
+    // Yeni Ödev Yükleme
+    uploadForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = hwFileInput.files[0];
+      if (!file) {
+        alert("Lütfen bir dosya seç.");
+        return;
+      }
+
+      const title = document.getElementById("hwTitle").value.trim();
+      const course = document.getElementById("hwCourse").value;
+      const description = document.getElementById("hwDesc").value.trim();
+
+      submitUploadBtn.disabled = true;
+      uploadStatusText.style.color = "#d4d4dc";
+      uploadStatusText.textContent = "1/2 • Dosya Supabase Storage'a yükleniyor...";
+
+      try {
+        const cleanName = sanitizeFileName(file.name);
+        const storagePath = `${Date.now()}_${cleanName}`;
+
+        const { error: uploadError } = await sb.storage
+          .from(BUCKET_NAME)
+          .upload(storagePath, file);
+
+        if (uploadError) throw uploadError;
+
+        const { data: urlData } = sb.storage
+          .from(BUCKET_NAME)
+          .getPublicUrl(storagePath);
+
+        uploadStatusText.textContent = "2/2 • Veritabanına kaydediliyor...";
+
+        const { error: dbError } = await sb.from(TABLE_NAME).insert([
+          {
+            title,
+            course,
+            description,
+            file_name: file.name,
+            file_url: urlData.publicUrl,
+            storage_path: storagePath,
+            file_size: formatBytes(file.size)
+          }
+        ]);
+
+        if (dbError) throw dbError;
+
+        uploadStatusText.style.color = "#4ade80";
+        uploadStatusText.textContent = "✓ Ödev başarıyla yayınlandı!";
+        uploadForm.reset();
+        selectedFileName.textContent = "Dosyayı buraya sürükle veya seçmek için tıkla";
+        selectedFileSize.textContent = "Maksimum 50 MB";
+
+        await loadManagedAssignments();
+        setTimeout(() => { uploadStatusText.textContent = ""; }, 3500);
+      } catch (err) {
+        uploadStatusText.style.color = "#fca5a5";
+        uploadStatusText.textContent = "Hata: " + err.message;
+      } finally {
+        submitUploadBtn.disabled = false;
+      }
+    });
+
+    // Kayıt ve Dosya Silme
+    async function deleteItem(id, storagePath) {
+      if (!confirm("Bu ödevi hem veritabanından hem depolamadan silmek istediğine emin misin?")) return;
+
+      try {
+        if (storagePath) {
+          await sb.storage.from(BUCKET_NAME).remove([storagePath]);
+        }
+        const { error } = await sb.from(TABLE_NAME).delete().eq("id", id);
+        if (error) throw error;
+        await loadManagedAssignments();
+      } catch (err) {
+        alert("Silme hatası: " + err.message);
+      }
+    }
+
+    // Drag & Drop Dosya Seçimi
+    dropZone.addEventListener("click", () => hwFileInput.click());
+    dropZone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropZone.classList.add("dragover");
+    });
+    dropZone.addEventListener("dragleave", () => dropZone.classList.remove("dragover"));
+    dropZone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropZone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) {
+        hwFileInput.files = e.dataTransfer.files;
+        selectedFileName.textContent = e.dataTransfer.files[0].name;
+        selectedFileSize.textContent = formatBytes(e.dataTransfer.files[0].size);
+      }
+    });
+    hwFileInput.addEventListener("change", () => {
+      if (hwFileInput.files.length) {
+        selectedFileName.textContent = hwFileInput.files[0].name;
+        selectedFileSize.textContent = formatBytes(hwFileInput.files[0].size);
+      }
+    });
+  </script>
+</body>
+</html>

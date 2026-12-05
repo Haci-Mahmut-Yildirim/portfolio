@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HMY — Ödevler ve Akademik Arşiv</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg-main: #070709;
+      --bg-card: #0f0f12;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.22);
+      --text-primary: #f5f5f7;
+      --text-secondary: #8a8a93;
+      --text-muted: #585860;
+      --radius-lg: 20px;
+      --radius-md: 14px;
+      --radius-pill: 999px;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .bg-grid-wrapper {
+      position: relative;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.028) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.028) 1px, transparent 1px);
+      background-size: 56px 56px;
+    }
+
+    .bg-grid-wrapper::before {
+      content: "";
+      position: absolute;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 900px;
+      height: 480px;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.02) 40%, transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .pill-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-subtle);
+      font-size: 12px;
+      font-weight: 500;
+      color: #d0d0d7;
+      margin-bottom: 18px;
+    }
+
+    .pill-badge .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #ffffff;
+      box-shadow: 0 0 8px #ffffff;
+    }
+
+    .page-title {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.035em;
+      background: linear-gradient(180deg, #ffffff 40%, #8f8f99 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 16px;
+    }
+
+    .page-subtitle {
+      color: var(--text-secondary);
+      font-size: 15.5px;
+      max-width: 520px;
+      line-height: 1.65;
+    }
+
+    .btn-white {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      background: #ffffff;
+      color: #070709;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-white:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-white .icon-circle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 50%;
+      background: #070709;
+      color: #ffffff;
+      font-size: 11px;
+    }
+
+    /* NAVBAR */
+    header {
+      padding: 20px 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 7, 9, 0.75);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 17px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #ffffff, #52525b);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #070709;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #ffffff;
+    }
+
+    /* HERO */
+    .hero-section {
+      padding: 64px 0 48px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-top-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 28px;
+      align-items: end;
+    }
+
+    .stats-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: linear-gradient(180deg, rgba(255,255,255,0.045) 0%, rgba(15,15,18,0.95) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    .stat-box .num {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1.1;
+    }
+
+    .stat-box .label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ARŞİV & FİLTRELER */
+    .archive-section {
+      padding: 56px 0 110px;
+    }
+
+    .controls-bar {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .filter-pills {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+    }
+
+    .filter-btn {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 7px 15px;
+      border-radius: var(--radius-pill);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-strong);
+      color: #ffffff;
+    }
+
+    .filter-btn.active {
+      background: #ffffff;
+      color: #070709;
+      border-color: #ffffff;
+      font-weight: 600;
+    }
+
+    .search-box {
+      position: relative;
+      min-width: 250px;
+      flex-shrink: 0;
+    }
+
+    .search-box input {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 9px 16px;
+      color: #ffffff;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .search-box input:focus {
+      border-color: var(--border-strong);
+    }
+
+    /* ÖDEV KARTLARI */
+    .assignments-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .hw-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.042) 0%, rgba(15,15,18,0.98) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .hw-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+    }
+
+    .hw-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .course-tag {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 11px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.07);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .file-ext-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: #ffffff;
+      color: #070709;
+      text-transform: uppercase;
+    }
+
+    .hw-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #f5f5f7;
+      margin-bottom: 8px;
+      line-height: 1.35;
+    }
+
+    .hw-desc {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .hw-meta-line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 14px;
+    }
+
+    /* GİZLİ YÖNETİCİ GİRİŞ MODALI */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      backdrop-filter: blur(12px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: modalFade 0.2s ease;
+    }
+
+    @keyframes modalFade {
+      from { opacity: 0; transform: scale(0.97); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .modal-box {
+      background: #101014;
+      border: 1px solid var(--border-strong);
+      border-radius: 22px;
+      max-width: 410px;
+      width: 100%;
+      padding: 32px;
+      position: relative;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--border-subtle);
+      color: #ffffff;
+      font-size: 16px;
+      cursor: pointer;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .form-group label {
+      font-size: 12px;
+      font-weight: 500;
+      color: #d4d4dc;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .input-dark {
+      background: #08080a;
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 11px 14px;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .input-dark:focus {
+      border-color: #ffffff;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-subtle);
+      padding: 40px 0;
+      background: #050507;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 960px) {
+      .hero-top-grid { grid-template-columns: 1fr; }
+      .assignments-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .assignments-grid { grid-template-columns: 1fr; }
+      .search-box { width: 100%; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-grid-wrapper">
+    <!-- NAVBAR -->
+    <header>
+      <div class="container nav-inner">
+        <a href="index.html" class="brand-logo">
+          <div class="brand-mark">H</div>
+          <span>HMY</span>
+        </a>
+
+        <ul class="nav-links">
+          <li><a href="index.html">Ana Sayfa</a></li>
+          <li><a href="index.html#yazilar">Yazılar</a></li>
+          <li><a href="odevler.html" class="active">Ödevler</a></li>
+          <li><a href="index.html#hakkimda">Hakkımda</a></li>
+        </ul>
+
+        <a href="index.html" class="btn-white">
+          <span>Bloga Dön</span>
+          <span class="icon-circle">←</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-top-grid">
+          <div>
+            <div class="pill-badge">
+              <span class="dot"></span>
+              <span>NEÜ • Matematik ve Bilgisayar Bilimleri</span>
+            </div>
+            <h1 class="page-title">Ödevler & Laboratuvar Dosyaları</h1>
+            <p class="page-subtitle">
+              Dönem boyunca hazırladığım algoritma ödevleri, C kaynak kodları, matematiksel analiz raporları ve PDF sunumlarının düzenli dijital deposu.
+            </p>
+          </div>
+
+          <div class="stats-mini-grid">
+            <div class="stat-box">
+              <div class="num" id="totalCount">0</div>
+              <div class="label">// YÜKLÜ DOSYA</div>
+            </div>
+            <div class="stat-box">
+              <div class="num">2026</div>
+              <div class="label">// GÜZ DÖNEMİ</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ÖDEV ARŞİVİ -->
+  <section class="archive-section">
+    <div class="container">
+      <div class="controls-bar">
+        <div class="filter-pills" id="courseFilters">
+          <button class="filter-btn active" data-course="all">Tümü</button>
+          <button class="filter-btn" data-course="Analiz 1">Analiz 1</button>
+          <button class="filter-btn" data-course="Lineer Cebir 1">Lineer Cebir 1</button>
+          <button class="filter-btn" data-course="Soyut Matematik 1">Soyut Matematik 1</button>
+          <button class="filter-btn" data-course="Geometri 1">Geometri 1</button>
+          <button class="filter-btn" data-course="Bilgisayarlı Programlama">Bilgisayarlı Programlama</button>
+          <button class="filter-btn" data-course="Temel Bilgisayar Teknolojileri">Temel Bilgisayar Teknolojileri</button>
+          <button class="filter-btn" data-course="Üniversite Hayatına Giriş">Üniversite Hayatına Giriş</button>
+          <button class="filter-btn" data-course="Akademik Yazım">Akademik Yazım</button>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="Ödev veya dosya ara..." />
+        </div>
+      </div>
+
+      <div class="assignments-grid" id="assignmentsGrid">
+        <!-- Veriler Supabase'den otomatik gelecek -->
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-inner">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <div class="brand-mark">H</div>
+        <span>HMY Akademik & Kişisel Arşiv</span>
+      </div>
+      <span>© 2026 Mahmut Yıldırım</span>
+    </div>
+  </footer>
+
+  <!-- GİZLİ YÖNETİCİ GİRİŞ MODALI (Alt + Shift + H ile açılır) -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box">
+      <button class="modal-close" id="closeAuthModal">×</button>
+      <div class="pill-badge" style="margin-bottom:10px;">
+        <span class="dot"></span>
+        <span>HMY // ROOT ACCESS</span>
+      </div>
+      <h3 style="font-size:22px; font-weight:700; margin-bottom:6px;">Yönetici Doğrulaması</h3>
+      <p style="font-size:13px; color:var(--text-secondary); margin-bottom:20px;">
+        Ödev yönetim paneline geçmek için kimliğini doğrula.
+      </p>
+
+      <form id="loginForm" style="display:flex; flex-direction:column; gap:14px;">
+        <div class="form-group">
+          <label>E-Posta</label>
+          <input type="email" id="adminEmail" class="input-dark" placeholder="admin@hmyblog.com" required />
+        </div>
+        <div class="form-group">
+          <label>Şifre</label>
+          <input type="password" id="adminPassword" class="input-dark" placeholder="••••••••" required />
+        </div>
+        <p id="authErrorMsg" style="font-size:12px; color:#fca5a5; display:none;"></p>
+        <button type="submit" class="btn-white" id="loginSubmitBtn" style="width:100%; margin-top:4px;">
+          <span>Admin Paneline Gir</span>
+          <span class="icon-circle">→</span>
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // SUPABASE BAĞLANTI BİLGİLERİ
+    // =========================================================================
+    const SUPABASE_URL = "https://hqzuedbtyklrheyktoli.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_2LirWjuJd-IMWVNWZiZd4w_93aBz4y1";
+    const TABLE_NAME = "odevler";
+
+    const isConfigured = SUPABASE_URL.startsWith("https://") && SUPABASE_ANON_KEY.length > 20;
+    const sb = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+    let allAssignments = [];
+    let currentCourse = "all";
+
+    const assignmentsGrid = document.getElementById("assignmentsGrid");
+    const totalCountEl = document.getElementById("totalCount");
+    const searchInput = document.getElementById("searchInput");
+    const authModal = document.getElementById("authModal");
+    const closeAuthModal = document.getElementById("closeAuthModal");
+    const loginForm = document.getElementById("loginForm");
+    const authErrorMsg = document.getElementById("authErrorMsg");
+    const loginSubmitBtn = document.getElementById("loginSubmitBtn");
+
+    function getFileExtension(filename) {
+      if (!filename || !filename.includes(".")) return "DOSYA";
+      return filename.split(".").pop().toUpperCase();
+    }
+
+    function formatDateTR(isoString) {
+      const d = new Date(isoString);
+      return d.toLocaleDateString("tr-TR", { day: "2-digit", month: "short", year: "numeric" });
+    }
+
+    async function fetchAssignments() {
+      if (!isConfigured) {
+        assignmentsGrid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align:center; padding:48px; border:1px dashed var(--border-subtle); border-radius:20px; color:var(--text-secondary);">
+            Supabase bağlantı anahtarları henüz girilmedi.
+          </div>
+        `;
+        return;
+      }
+
+      const { data, error } = await sb
+        .from(TABLE_NAME)
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        assignmentsGrid.innerHTML = `<p style="color:#fca5a5;">Veri yükleme hatası: ${error.message}</p>`;
+        return;
+      }
+
+      allAssignments = data || [];
+      renderAssignments();
+    }
+
+    function renderAssignments() {
+      const query = searchInput.value.toLowerCase().trim();
+      const filtered = allAssignments.filter(item => {
+        const matchesCourse = currentCourse === "all" || item.course === currentCourse;
+        const matchesSearch =
+          item.title.toLowerCase().includes(query) ||
+          (item.description && item.description.toLowerCase().includes(query)) ||
+          item.file_name.toLowerCase().includes(query);
+        return matchesCourse && matchesSearch;
+      });
+
+      totalCountEl.textContent = allAssignments.length;
+      assignmentsGrid.innerHTML = "";
+
+      if (filtered.length === 0) {
+        assignmentsGrid.innerHTML = `
+          <div style="grid-column: 1 / -1; text-align:center; padding:48px; border:1px dashed var(--border-subtle); border-radius:20px; color:var(--text-secondary);">
+            Henüz bu kategoride yayınlanmış bir ödev dosyası bulunmuyor.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const ext = getFileExtension(item.file_name);
+        const card = document.createElement("div");
+        card.className = "hw-card";
+        card.innerHTML = `
+          <div>
+            <div class="hw-card-top">
+              <span class="course-tag">${item.course}</span>
+              <span class="file-ext-badge">.${ext}</span>
+            </div>
+            <h3 class="hw-title">${item.title}</h3>
+            <p class="hw-desc">${item.description || "Açıklama eklenmemiş."}</p>
+          </div>
+
+          <div>
+            <div class="hw-meta-line">
+              <span>${formatDateTR(item.created_at)}</span>
+              <span>${item.file_size || ""}</span>
+            </div>
+            <a href="${item.file_url}" target="_blank" rel="noopener noreferrer" class="btn-white" style="width:100%;">
+              <span>Dosyayı Aç / İndir</span>
+              <span class="icon-circle">↗</span>
+            </a>
+          </div>
+        `;
+        assignmentsGrid.appendChild(card);
+      });
+    }
+
+    // Kategori Filtreleme & Arama
+    document.querySelectorAll("#courseFilters .filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#courseFilters .filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentCourse = btn.dataset.course;
+        renderAssignments();
+      });
+    });
+
+    searchInput.addEventListener("input", renderAssignments);
+
+    // GİZLİ KLAVYE KOMBİNASYONU: Alt + Shift + H
+    document.addEventListener("keydown", async (e) => {
+      if (e.altKey && e.shiftKey && (e.key === "H" || e.key === "h")) {
+        e.preventDefault();
+
+        const { data: { session } } = await sb.auth.getSession();
+        if (session) {
+          window.location.href = "admin.html";
+          return;
+        }
+
+        authErrorMsg.style.display = "none";
+        authModal.classList.add("open");
+        setTimeout(() => document.getElementById("adminEmail").focus(), 80);
+      }
+
+      if (e.key === "Escape" && authModal.classList.contains("open")) {
+        authModal.classList.remove("open");
+      }
+    });
+
+    closeAuthModal.addEventListener("click", () => authModal.classList.remove("open"));
+    authModal.addEventListener("click", (e) => {
+      if (e.target === authModal) authModal.classList.remove("open");
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+
+      loginSubmitBtn.disabled = true;
+      authErrorMsg.style.display = "none";
+
+      const { error } = await sb.auth.signInWithPassword({ email, password });
+
+      if (error) {
+        authErrorMsg.textContent = "Erişim reddedildi: " + error.message;
+        authErrorMsg.style.display = "block";
+        loginSubmitBtn.disabled = false;
+        return;
+      }
+
+      window.location.href = "admin.html";
+    });
+
+    fetchAssignments();
+  </script>
+</body>
+</html>
